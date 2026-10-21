@@ -45,7 +45,7 @@ get_header();
                             <div class="content">
                                 <?= $content ?>
                             </div>
-                            <a href="<?= $lien['url'] ?>" class="button marron-button mt-8"><?= $lien['title'] ?></a>
+                            <a href="<?= $lien['url'] ?>" class="button marron-button mt-8" target="_blank"><?= $lien['title'] ?></a>
                         </div>
                     <?php endif; ?>
                 </div>

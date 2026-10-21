@@ -3498,6 +3498,10 @@
   margin-bottom: 0.5rem;
 }
 
+#ressources-lettre .tag-home {
+  text-align: left;
+}
+
 #histoire img {
   border-radius: 15px;
   object-fit: cover;

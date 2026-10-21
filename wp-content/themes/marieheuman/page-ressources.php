@@ -57,6 +57,25 @@ get_header();
         ?>
     </section>
 
+    <section class="section-blue lettre">
+        <?php $lettre = get_field('ressources_lettre'); ?>
+        <div class="grid xl:grid-cols-12 gap-12 items-center">
+            <div class="xl:col-span-5">
+                <div class="tag-home">
+                    <?= $lettre['tag'] ?>
+                </div>
+                <div class="content">
+                    <?= $lettre['content'] ?>
+                </div>
+            </div>
+            <div class="xl:col-span-6 xl:col-start-7">
+                <div class="newsletter">
+                    <?= do_shortcode("[sibwp_form id=3]") ?>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="section-floral projet">
         <?php $projet = get_field('parlons_projet'); ?>
         <div class="section-cadriage-desert max-w-[720px] mx-auto">

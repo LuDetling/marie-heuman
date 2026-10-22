@@ -488,8 +488,8 @@ add_action('wp_ajax_nopriv_load_posts', 'load_posts');
  */
 
 // On autorise l'appel pour les visiteurs non connectés (nopriv) et connectés
-add_action('wp_ajax_nopriv_get_calendly_slots', 'get_calendly_spots');
-add_action('wp_ajax_get_calendly_slots', 'get_calendly_spots');
+// add_action('wp_ajax_nopriv_get_calendly_slots', 'get_calendly_spots');
+// add_action('wp_ajax_get_calendly_slots', 'get_calendly_spots');
 
 function enqueue_calendly_script()
 {
@@ -504,7 +504,7 @@ function enqueue_calendly_script()
     }
 }
 // Assurez-vous d'appeler cette fonction au bon moment (par exemple, wp_enqueue_scripts)
-add_action('wp_enqueue_scripts', 'enqueue_calendly_script');
+// add_action('wp_enqueue_scripts', 'enqueue_calendly_script');
 
 function get_calendly_spots()
 {

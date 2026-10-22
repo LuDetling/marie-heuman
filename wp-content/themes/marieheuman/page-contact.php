@@ -18,75 +18,10 @@ get_header();
     </section>
     <section class="section-floral decouverte">
 
-        <?php
-        $decouverte = get_field('contact_decouverte');
-        ?>
-        <div class="tag-home"><?= $decouverte['tag'] ?></div>
-        <div class="content"><?= $decouverte['content'] ?></div>
-        <!-- CALENDLY -->
-        <div id="custom-booking-app" class="section-marron">
-            <div id="step-1" class="booking-step active">
-                <div class="flex gap-4 justify-between header-form-calendly">
-                    <div>
-                        <a href="#custom-booking-app" id="previous-date" class="hidden">Précédentes dates</a>
-                    </div>
-                    <h3 class="step-title">Sélectionnez une date et une heure</h3>
-                    <div>
-                        <a href="#custom-booking-app" id="next-date">Prochaines dates</a>
-                    </div>
-                </div>
-                <!-- Boucle sur calendar cards qui ouvre un accordeon -->
-                <div class="calendar-cards">
-                </div>
-
-                <div class="action-area">
-                    <div class="flex gap-4 justify-center">
-                        <a id="go-to-step-2" href="#custom-booking-app" class="button white-rose-button locked"
-                            disabled>Etape suivante</a>
-
-                    </div>
-                    <p class="summary-text"></p>
-                    <p class="call"></p>
-                    <p class="error"></p>
-                </div>
-            </div>
-
-            <div id="step-2" class="booking-step hidden">
-                <form method="POST" class="form-calendly" id="form-calendly">
-                    <div>
-                        <label for="lastname" class="required">Nom</label>
-                        <input id="lastname" name="lastname" type="text" required>
-                    </div>
-                    <div>
-                        <label for="firstname" class="required">Prénom</label>
-                        <input id="firstname" name="firstname" type="text" required>
-                    </div>
-                    <div>
-                        <label for="email" class="required">Email</label>
-                        <input id="email" name="email" type="text" required>
-                    </div>
-                    <div>
-                        <label for="phone" class="required">Téléphone</label>
-                        <input id="phone" name="phone" type="text" required>
-                    </div>
-                </form>
-
-                <div class="info-datas mt-12"></div>
-                <div class="action-area flex gap-10 md:gap-20 items-center flex-wrap md:flex-nowrap">
-                    <div class="md:w-1/2 w-full">
-                        <a id="back-to-step-1" href="#custom-booking-app" class="button floral-desert-button">←
-                            Retour</a>
-                    </div>
-                    <div class="md:w-1/2 w-full">
-                        <button class="button white-rose-button send-button" form="form-calendly">Envoyez votre
-                            demande</button>
-                        <span class="loading loading-spinner loading-sm hidden"></span>
-                    </div>
-                </div>
-            </div>
-            <!-- END CALENDLY -->
-        </div>
-        <div class="other"><?= $decouverte['other'] ?></div>
+       <!-- Début de widget en ligne Calendly -->
+<div class="calendly-inline-widget" data-url="https://calendly.com/marieheuman/appeldecouverte?hide_event_type_details=1&hide_gdpr_banner=1&background_color=462620&text_color=fffdf3&primary_color=fffdf3" style="min-width:320px;height:700px;"></div>
+<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<!-- Fin de widget en ligne Calendly -->
 
     </section>
 
@@ -161,7 +96,8 @@ get_header();
             </div>
         </div>
         <div class="xl:col-span-5 xl:col-start-8">
-            <img src="<?= $questions['image']['url'] ?>" alt="<?= $questions['image']['alt'] ?>" class="xl:w-full object-cover">
+            <img src="<?= $questions['image']['url'] ?>" alt="<?= $questions['image']['alt'] ?>"
+                class="xl:w-full object-cover">
         </div>
     </section>
 

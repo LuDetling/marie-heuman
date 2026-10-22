@@ -16,7 +16,6 @@ get_header();
     </section>
     <!-- END HEADER -->
 
-
     <section id="guides" class="section-floral">
         <?php if (have_rows('guides')):
 
@@ -30,7 +29,7 @@ get_header();
                 $lien = get_sub_field('lien');
 
                 ?>
-                <div class="grid xl:grid-cols-12 py-15">
+                <div class="grid xl:grid-cols-12 py-15 gap-2 xl:gap-0">
                     <?php if ($image): ?>
                         <div class="xl:col-span-5">
                             <img src="<?= $image['url'] ?>" alt="<?= $image['alt'] ?>">
@@ -45,7 +44,8 @@ get_header();
                             <div class="content">
                                 <?= $content ?>
                             </div>
-                            <a href="<?= $lien['url'] ?>" class="button marron-button mt-8" target="_blank"><?= $lien['title'] ?></a>
+                            <a href="<?= $lien['url'] ?>" class="button marron-button mt-8"
+                                target="_blank"><?= $lien['title'] ?></a>
                         </div>
                     <?php endif; ?>
                 </div>

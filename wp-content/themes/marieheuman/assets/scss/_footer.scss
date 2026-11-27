@@ -17,6 +17,7 @@ footer {
             max-width: 40px;
             height: 53px;
         }
+
     }
 
     h2 {
@@ -72,6 +73,13 @@ footer {
         transition: .2s;
         font-size: 14px;
         font-weight: 400;
+
+        &:not(.img-footer) {
+            &:hover {
+                opacity: .7;
+                background: none;
+            }
+        }
     }
 
     .contact {
@@ -167,12 +175,7 @@ footer {
             color: $green;
         }
 
-        a {
-            &:hover {
-                opacity: .7;
-                background: none;
-            }
-        }
+
 
         #menu-reseaux {
             svg {
@@ -222,12 +225,7 @@ footer {
             color: $rose;
         }
 
-        a {
-            &:hover {
-                opacity: .7;
-                background: none;
-            }
-        }
+
 
         #menu-reseaux {
             svg {
@@ -276,12 +274,7 @@ footer {
             color: $rose;
         }
 
-        a {
-            &:hover {
-                opacity: .7;
-                background: none;
-            }
-        }
+
 
         #menu-reseaux {
             svg {
@@ -331,12 +324,7 @@ footer {
             color: $coperwood;
         }
 
-        a {
-            &:hover {
-                opacity: .7;
-                background: none;
-            }
-        }
+
 
         #menu-reseaux {
             svg {

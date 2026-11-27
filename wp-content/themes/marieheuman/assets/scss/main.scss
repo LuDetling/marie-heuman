@@ -76,6 +76,31 @@ form {
     }
 }
 
+// COLUMNS
+
+.su-row {
+    display: flex;
+    justify-content: space-between;
+
+    @media (width < 48rem) {
+        flex-wrap: wrap;
+    }
+
+    &::after {
+        display: none !important;
+    }
+
+    .su-column-size-1-2 {
+        width: 46% !important;
+
+        @media (width < 48rem) {
+            width: 100% !important;
+        }
+    }
+}
+
+// END COLUMNS
+
 section {
     // padding: 5rem 160px;
     padding: 160px 80px;
@@ -339,6 +364,14 @@ p:has(.badge) {
 
 .uppercase {
     text-transform: uppercase;
+}
+
+.subtitle {
+    display: block;
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 2rem;
+    font-weight: 400;
 }
 
 .block-light-blue {

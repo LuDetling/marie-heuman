@@ -1851,10 +1851,6 @@
     font-size: 32px;
   }
 }
-.studio .content p {
-  font-size: 17px;
-  line-height: 1.7;
-}
 .studio .content p:not(:last-child) {
   margin-bottom: 1.5rem;
 }
@@ -3737,6 +3733,10 @@ footer a {
   font-size: 14px;
   font-weight: 400;
 }
+footer a:not(.img-footer):hover {
+  opacity: 0.7;
+  background: none;
+}
 footer .contact .top-contact a,
 footer .contact .top-contact p {
   display: block;
@@ -3806,10 +3806,6 @@ footer.footer-blue h3 {
 footer.footer-blue h4 {
   color: #ac9c35;
 }
-footer.footer-blue a:hover {
-  opacity: 0.7;
-  background: none;
-}
 footer.footer-blue #menu-reseaux svg {
   fill: #462620;
 }
@@ -3841,10 +3837,6 @@ footer.footer-desert h3 {
 }
 footer.footer-desert h4 {
   color: #a15d66;
-}
-footer.footer-desert a:hover {
-  opacity: 0.7;
-  background: none;
 }
 footer.footer-desert #menu-reseaux svg {
   fill: #462620;
@@ -3878,10 +3870,6 @@ footer.footer-marron h3 {
 footer.footer-marron h4 {
   color: #a15d66;
 }
-footer.footer-marron a:hover {
-  opacity: 0.7;
-  background: none;
-}
 footer.footer-marron #menu-reseaux svg {
   fill: #fffdf3;
 }
@@ -3914,10 +3902,6 @@ footer.footer-marron-bis h3 {
 }
 footer.footer-marron-bis h4 {
   color: #A76523;
-}
-footer.footer-marron-bis a:hover {
-  opacity: 0.7;
-  background: none;
 }
 footer.footer-marron-bis #menu-reseaux svg {
   fill: #f3ceb1;
@@ -3990,6 +3974,27 @@ img {
 form .required::after {
   content: " *";
   color: #d86a3d;
+}
+
+.su-row {
+  display: flex;
+  justify-content: space-between;
+}
+@media (width < 48rem) {
+  .su-row {
+    flex-wrap: wrap;
+  }
+}
+.su-row::after {
+  display: none !important;
+}
+.su-row .su-column-size-1-2 {
+  width: 46% !important;
+}
+@media (width < 48rem) {
+  .su-row .su-column-size-1-2 {
+    width: 100% !important;
+  }
 }
 
 section {
@@ -4212,6 +4217,14 @@ p:has(.badge) {
 
 .uppercase {
   text-transform: uppercase;
+}
+
+.subtitle {
+  display: block;
+  font-size: 20px;
+  margin-top: 20px;
+  margin-bottom: 2rem;
+  font-weight: 400;
 }
 
 .block-light-blue {

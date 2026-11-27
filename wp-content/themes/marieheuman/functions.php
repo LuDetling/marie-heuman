@@ -219,6 +219,11 @@ add_filter('tiny_mce_before_init', function ($settings) {
             'classes' => 'span',
         ],
         [
+            'title' => 'subtitle',
+            'inline' => 'span',
+            'classes' => 'subtitle',
+        ],
+        [
             'title' => 'uppercase',
             'inline' => 'span',
             'classes' => 'uppercase',
@@ -777,104 +782,82 @@ add_action('wp_enqueue_scripts', 'charger_composant_contact_vue');
 /**
  * Injection manuelle des données structurées JSON-LD pour Marie Heuman Studio
  */
-// add_action('wp_head', function () {
+add_action('wp_head', function () {
 
-//     if (is_front_page()) {
+    if (!(is_front_page() || is_page('contact-architecte-interieur-tours-blois'))) {
+        return;
+    }
 
-//         $schema = [
-//             '@context' => 'https://schema.org',
-//             '@type' => 'ProfessionalService',
-//             '@id' => 'https://www.marieheuman.com/#studio',
-//             'name' => 'Marie Heuman Studio',
-//             'alternateName' => 'Marie Heuman EI',
-//             'description' => 'Studio d\'architecture d\'intérieur et de design global à Tours et Blois. Conception de lieux professionnels et résidentiels en Val de Loire et en France.',
-//             'url' => 'https://www.marieheuman.com',
-//             'logo' => 'https://www.marieheuman.com/logo.svg',
-//             'image' => 'https://www.marieheuman.com/marie-heuman-portrait.jpg',
-//             'telephone' => '+33661650745',
-//             'email' => 'contact@marieheuman.com',
-//             'priceRange' => '€€€€',
-
-//             'founder' => [
-//                 '@type' => 'Person',
-//                 'name' => 'Marie Heuman',
-//                 'jobTitle' => 'Architecte d\'intérieur & Designer global',
-//                 'image' => 'https://www.marieheuman.com/marie-heuman-portrait.jpg',
-//                 'sameAs' => [
-//                     'https://www.instagram.com/marieheuman',
-//                     'https://www.linkedin.com/in/marie-heuman',
-//                     'https://pinterest.com/marieheuman'
-//                 ]
-//             ],
-
-//             'address' => [
-//                 '@type' => 'PostalAddress',
-//                 'addressLocality' => 'Tours',
-//                 'postalCode' => '37000',
-//                 'addressRegion' => 'Centre-Val de Loire',
-//                 'addressCountry' => 'FR'
-//             ],
-
-//             'geo' => [
-//                 '@type' => 'GeoCoordinates',
-//                 'latitude' => 47.3941,
-//                 'longitude' => 0.6848
-//             ],
-
-//             'areaServed' => [
-//                 ['@type' => 'City', 'name' => 'Tours'],
-//                 ['@type' => 'City', 'name' => 'Blois'],
-//                 ['@type' => 'City', 'name' => 'Amboise'],
-//                 ['@type' => 'City', 'name' => 'Chinon'],
-//                 ['@type' => 'City', 'name' => 'Orléans'],
-//                 ['@type' => 'State', 'name' => 'Centre-Val de Loire'],
-//                 ['@type' => 'Country', 'name' => 'France']
-//             ],
-
-//             // --- CORRECTION ICI : On encapsule les services dans un OfferCatalog ---
-//             'hasOfferCatalog' => [
-//                 '@type' => 'OfferCatalog',
-//                 'name' => 'Prestations de services',
-//                 'itemListElement' => [
-//                     ['@type' => 'Service', 'serviceType' => 'Architecture d\'intérieur'],
-//                     ['@type' => 'Service', 'serviceType' => 'Design global'],
-//                     ['@type' => 'Service', 'serviceType' => 'Identité visuelle'],
-//                     ['@type' => 'Service', 'serviceType' => 'Direction artistique'],
-//                     ['@type' => 'Service', 'serviceType' => 'Mobilier sur-mesure'],
-//                     ['@type' => 'Service', 'serviceType' => 'Branding'],
-//                     ['@type' => 'Service', 'serviceType' => 'Décoration d\'intérieur']
-//                 ]
-//             ],
-//             // ---------------------------------------------------------------------
-
-//             'openingHoursSpecification' => [
-//                 [
-//                     '@type' => 'OpeningHoursSpecification',
-//                     'dayOfWeek' => [
-//                         'Monday',
-//                         'Tuesday',
-//                         'Wednesday',
-//                         'Thursday',
-//                         'Friday',
-//                         'Saturday',
-//                         'Sunday'
-//                     ],
-//                     'opens' => '00:00',
-//                     'closes' => '23:59'
-//                 ]
-//             ],
-
-//             'sameAs' => [
-//                 'https://www.instagram.com/marieheuman',
-//                 'https://www.linkedin.com/in/marie-heuman',
-//                 'https://pinterest.com/marieheuman'
-//             ]
-//         ];
-
-//         echo "\n\n";
-//         echo '<script type="application/ld+json">' . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . '</script>' . "\n";
-//     }
-// });
+    $schema = array(
+        '@context' => 'https://schema.org',
+        '@type' => 'ProfessionalService',
+        '@id' => 'https://marieheuman.com/#localbusiness',
+        'name' => "Marie Heuman – Architecte d'intérieur & designer global",
+        'alternateName' => "Architecte d'intérieur Tours - Marie Heuman",
+        'description' => "Architecte d'intérieur et designer global à Tours et Blois : lieux professionnels (restaurants, bars, hôtels, boutiques, instituts) et projets résidentiels (maisons de caractère, appartements anciens). Espace, identité visuelle et expérience pensés ensemble.",
+        'url' => 'https://marieheuman.com/',
+        'logo' => 'https://marieheuman.com/wp-content/uploads/2026/02/marie-heuman-architecte-interieur-tours-blois-logo-1.png',
+        'image' => array(
+            'https://marieheuman.com/wp-content/uploads/2026/02/architecte-interieur-restaurant-mensa-tours-ambiance-scaled.jpg',
+            'https://marieheuman.com/wp-content/uploads/2026/07/renovation-maison-tourangelle-cuisine-enfilade-projet-edgar-scaled.png',
+            'https://marieheuman.com/wp-content/uploads/2026/02/architecte-interieur-boutique-avril-tours-vue-generale-scaled.jpg',
+        ),
+        'telephone' => '+33661650745',
+        'email' => 'contact@marieheuman.com',
+        'vatID' => 'FR24897444683',
+        'address' => array(
+            '@type' => 'PostalAddress',
+            'streetAddress' => '51 avenue de la République',
+            'postalCode' => '37100',
+            'addressLocality' => 'Tours',
+            'addressRegion' => 'Centre-Val de Loire',
+            'addressCountry' => 'FR',
+        ),
+        // Identique à la fiche Google (ouvert 24h/24).
+        'openingHoursSpecification' => array(
+            '@type' => 'OpeningHoursSpecification',
+            'dayOfWeek' => array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'),
+            'opens' => '00:00',
+            'closes' => '23:59',
+        ),
+        'areaServed' => array(
+            array('@type' => 'City', 'name' => 'Tours'),
+            array('@type' => 'City', 'name' => 'Blois'),
+            array('@type' => 'AdministrativeArea', 'name' => 'Indre-et-Loire'),
+            array('@type' => 'AdministrativeArea', 'name' => 'Loir-et-Cher'),
+            array('@type' => 'AdministrativeArea', 'name' => 'Centre-Val de Loire'),
+            array('@type' => 'Country', 'name' => 'France'),
+        ),
+        'knowsAbout' => array(
+            "Architecture d'intérieur",
+            'Design global',
+            'Aménagement de restaurants, bars et hôtels',
+            'Aménagement de boutiques et instituts',
+            'Rénovation de maisons de caractère',
+            'Mobilier sur mesure',
+            'Identité visuelle et signalétique',
+            'Établissements recevant du public (ERP)',
+        ),
+        'founder' => array(
+            '@type' => 'Person',
+            'name' => 'Marie Heuman',
+            'jobTitle' => "Architecte d'intérieur & designer global",
+        ),
+        'parentOrganization' => array('@id' => 'https://marieheuman.com/#organization'),
+        'sameAs' => array(
+            'https://www.instagram.com/marieheuman.archi/',
+            'https://www.linkedin.com/in/marie-heuman-544513189/',
+            'https://www.facebook.com/profile.php?id=100091248613977',
+            'https://fr.pinterest.com/marieheuman/',
+            'https://www.houzz.fr/pro/marieheuman',
+            'https://share.google/8Jk0FjUfCFrxuk2UW',
+        ),
+        'hasMap' => 'https://maps.app.goo.gl/4Tdov7R5ih94MHTz6',
+    );
+    echo "\n<script type=\"application/ld+json\">"
+        . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+        . "</script>\n";
+});
 
 // END Formulaire de contact
 

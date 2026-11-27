@@ -4,7 +4,7 @@
     <div class="flex items-center justify-between py-15 border-b relative gap-4 flex-wrap">
         <h2>Design de <em>lieux</em>, d'<em>expériences</em> &
             d'<em>identités</em>.</h2>
-        <div class="img-footer"></div>
+        <a href='#' class="img-footer"></a>
     </div>
 
     <div class="py-20">
